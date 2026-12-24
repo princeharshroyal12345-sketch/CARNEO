@@ -67,22 +67,37 @@ input{font:22px inherit;padding:8px;text-align:center;user-select:text;-webkit-u
 <div class="hud" id="fx"></div>
 <div class="hud" id="big"></div>
 <div class="pad" id="left"><button data-k="KeyA" aria-label="Steer left">◀</button><button data-k="KeyD" aria-label="Steer right">▶</button></div>
-<div class="pad" id="right"><button data-k="KeyS">Brake</button><div style="display:flex;flex-direction:column;gap:10px"><button data-k="ShiftLeft">Nitro</button><button data-k="KeyW">Gas</button></div></div>
+<div class="pad" id="right"><button data-k="KeyS">Brake</button><div style="display:flex;flex-direction:column;gap:10px"><button data-k="ShiftLeft">Nitro</button><button data-k="KeyW">Forward</button></div></div>
 <div class="pad" id="util"><button id="re" aria-label="Restart">↻</button><button id="mu" aria-label="Mute">♪</button></div>
 <style>
 #load{position:fixed;inset:0;z-index:20;background:#070518;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-#load svg{width:min(360px,80vw);animation:bump .25s infinite alternate}
+#load svg{width:min(460px,92vw);animation:bump .3s infinite alternate}.spin{animation:spin .45s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 #road{width:100%;height:8px;background:repeating-linear-gradient(90deg,#ffb000 0 50px,transparent 50px 100px);animation:go .25s linear infinite;margin-top:-26px}
 #prog{width:min(300px,70vw);height:8px;border:1px solid #22e8ff}#prog i{display:block;height:100%;background:#22e8ff;animation:fill 5s linear forwards}
 @keyframes go{to{background-position:-100px 0}}@keyframes bump{to{transform:translateY(3px)}}@keyframes fill{from{width:0}to{width:100%}}
 .row.menu{flex-direction:column;width:min(320px,86vw)}
 #screen.home{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' fill='none' stroke='%2322e8ff' stroke-width='3' opacity='.3'%3E%3Cpath d='M10 80L25 58L65 52L88 30H135L160 55L190 62V80H172M140 80H68M36 80H10'/%3E%3Ccircle cx='52' cy='82' r='15'/%3E%3Ccircle cx='156' cy='82' r='15'/%3E%3C/svg%3E") center/min(95vw,700px) no-repeat,#070518aa}
 .world #pos,.world #dist,.world #time,.world #speedo,.world #nitro,.world #fx,.world #big{display:none}
-#acts{display:none;position:fixed;left:6px;right:6px;bottom:calc(200px + env(safe-area-inset-bottom,0px));justify-content:center;gap:6px;z-index:2}
-.world #acts{display:flex}#acts button{font-size:13px;padding:10px 9px}
+.world #left,.world #right{display:none!important}
+#wc{display:none;position:fixed;inset:0;pointer-events:none;z-index:2}.world #wc{display:block}
+#wc button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;border-radius:50%;padding:0;font-size:14px;color:#fff;background:#07051877;border:2px solid #22e8ff;box-shadow:0 0 10px #22e8ff80}
+#wc button.on{background:#ff2bd6aa}#wc #joy b{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:#22e8ffcc}
+#wc #edit,#wc #rst{border-radius:8px}#wc.editing button{border:2px dashed #ffb000}
 </style>
-<div id="load"><h1>NEON RUSH</h1><svg viewBox="0 0 200 100"><path d="M8 70L22 48L60 43L84 22H132L158 46L192 54V70Z" fill="#e1061f"/><path d="M70 43L88 28H128L146 44Z" fill="#9fe8ff"/><g fill="#111" stroke="#ccd" stroke-width="5"><circle cx="50" cy="72" r="15"/><circle cx="155" cy="72" r="15"/></g></svg><div id="road"></div><div id="prog"><i></i></div><p>Loading...</p></div>
-<div id="acts"></div>
+<div id="load"><h1>NEON RUSH</h1><svg viewBox="0 0 400 150">
+<defs><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a95"/><stop offset=".35" stop-color="#e5102f"/><stop offset="1" stop-color="#4d0012"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f6ff"/><stop offset=".4" stop-color="#3b6f92"/><stop offset="1" stop-color="#07131f"/></linearGradient>
+<radialGradient id="sh"><stop offset="0" stop-color="#22e8ff" stop-opacity=".6"/><stop offset="1" stop-color="#22e8ff" stop-opacity="0"/></radialGradient>
+<g id="wh"><circle r="30" fill="#0a0a0e"/><circle r="21" fill="#c9ced8"/><circle r="17" fill="#22252e"/><g stroke="#e8ecf4" stroke-width="4" stroke-linecap="round"><path d="M0-17V17M-16-5L16 5M-10 14L10-14M16-5L-16 5M10 14L-10-14"/></g><circle r="5" fill="#e5102f"/></g></defs>
+<ellipse cx="200" cy="128" rx="195" ry="14" fill="url(#sh)"/>
+<path fill="url(#bd)" d="M16 108C14 92 20 80 34 76C62 68 96 66 122 62C150 40 178 30 218 30C262 31 292 48 318 66C350 70 378 78 386 92C390 100 388 110 378 114H350C348 90 332 76 310 76S272 90 270 114H132C130 90 114 76 92 76S54 90 52 114H26Q18 114 16 108Z"/>
+<path fill="url(#gl)" d="M136 63C160 45 184 37 216 37C250 38 276 50 298 66Z"/>
+<path stroke="#4d0012" stroke-width="4" fill="none" d="M214 37L208 66L204 108"/>
+<path stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" d="M40 82C110 70 270 68 372 85"/>
+<path fill="#fff3b0" d="M362 84Q378 86 383 94L364 92Z"/><path fill="#ff3048" d="M20 84L36 80L34 90L18 93Z"/>
+<g transform="translate(92 110)"><use href="#wh" class="spin"/></g><g transform="translate(310 110)"><use href="#wh" class="spin"/></g>
+</svg><div id="road"></div><div id="prog"><i></i></div><p>Loading...</p></div>
+<div id="wc"></div>
 <div id="screen">
 <h1 id="title">NEON RUSH</h1>
 <p id="msg">3 km. Five rivals. Finish first.<br><br>W accelerate, S brake, A/D steer, Shift nitro, R restart, M mute<br>On a phone, use the on-screen buttons</p>
@@ -733,9 +748,9 @@ const acts=[['KeyE','Car in/out'],['Space','Jump'],['KeyF','Punch'],['KeyG','Wav
 function doAct(k){
   if(state!=='world')return;
   if(k==='KeyE'){
-    if(drive){drive.v=0;P.x=drive.g.position.x+Math.cos(P.a)*3.5;P.z=drive.g.position.z-Math.sin(P.a)*3.5;drive=null;return}
+    if(drive){drive.v=0;view.yaw=P.a+view.off;release();P.x=drive.g.position.x+Math.cos(P.a)*3.5;P.z=drive.g.position.z-Math.sin(P.a)*3.5;drive=null;layout();return}
     const r=rides.find(r=>Math.hypot(r.g.position.x-P.x,r.g.position.z-P.z)<8);
-    if(r){drive=r;r.p=null;r.v=0;P.x=r.g.position.x;P.z=r.g.position.z;P.a=r.g.rotation.y;P.y=0;act={}}
+    if(r){drive=r;r.p=null;r.v=0;P.x=r.g.position.x;P.z=r.g.position.z;P.a=r.g.rotation.y;P.y=0;act={};view.off=0;release();layout()}
     return;
   }
   if(drive)return;
@@ -743,9 +758,55 @@ function doAct(k){
   else if(k==='KeyC')act=act.k===k?{}:{k,t:0};
   else act={k,t:0};
 }
-for(const [k,l] of acts){const b=document.createElement('button');b.textContent=l;b.onpointerdown=e=>{e.preventDefault();doAct(k)};$('acts').appendChild(b)}
+const stick={x:0,y:0},view={off:0,yaw:0,pitch:.3};
+let custom={},editing=false;try{custom=JSON.parse(localStorage.getItem('neonrush-hud'))||{}}catch(e){}
+const ctr={},defs={joy:['<b></b>',95,-110,140],jump:['⬆<br>Jump',-62,-80,86,'Space'],punch:['Punch',-150,-60,62,'KeyF'],wave:['Wave',-140,-138,58,'KeyG'],lie:['Lie',-62,-172,58,'KeyC'],car:['Get in',-62,-295,60,'KeyE'],
+  steerL:['◀',55,-80,76,'KeyA'],steerR:['▶',142,-80,76,'KeyD'],fwd:['▲<br>Forward',-62,-122,86,'KeyW'],rev:['▼<br>Back',-158,-72,72,'KeyS'],nitro:['Nitro',-62,-217,64,'ShiftLeft'],
+  edit:['Edit controls',62,84,96],rst:['Reset',150,84,62]};
+function layout(){
+  for(const id in ctr){
+    const [,x,y,w]=defs[id],b=ctr[id],c=custom[id];
+    b.style.width=w+'px';b.style.height=(id==='edit'||id==='rst'?36:w)+'px';
+    b.style.left=(c?c[0]*innerWidth:x<0?innerWidth+x:x)+'px';b.style.top=(c?c[1]*innerHeight:y<0?innerHeight+y:y)+'px';
+    const inCar=!!drive,show=id==='edit'||id==='car'||(id==='rst'?editing:['steerL','steerR','fwd','rev','nitro'].includes(id)?inCar:!inCar);
+    b.style.display=show?'':'none';
+  }
+  ctr.car.textContent=drive?'Get out':'Get in';
+}
+function release(){for(const k in keys)keys[k]=false;stick.x=stick.y=0;const n=ctr.joy&&ctr.joy.firstChild;if(n)n.style.transform='';for(const id in ctr)ctr[id].classList.remove('on')}
+for(const id in defs){
+  const b=document.createElement('button'),k=defs[id][4];b.id=id;b.innerHTML=defs[id][0];ctr[id]=b;$('wc').appendChild(b);
+  let pid=null;
+  const move=e=>{
+    if(editing&&id!=='edit'&&id!=='rst'){custom[id]=[clamp(e.clientX/innerWidth,.05,.95),clamp(e.clientY/innerHeight,.05,.95)];layout()}
+    else if(id==='joy'){
+      const r=b.getBoundingClientRect(),h=r.width/2;let x=(e.clientX-r.left-h)/h,y=(e.clientY-r.top-h)/h;const l=Math.max(1,Math.hypot(x,y));
+      stick.x=x/l;stick.y=-y/l;b.firstChild.style.transform=`translate(${x/l*h*.7}px,${y/l*h*.7}px)`;
+    }
+  };
+  b.onpointerdown=e=>{
+    e.preventDefault();pid=e.pointerId;b.setPointerCapture(pid);
+    if(id==='edit'){editing=!editing;release();b.textContent=editing?'Save':'Edit controls';$('wc').classList.toggle('editing',editing);try{localStorage.setItem('neonrush-hud',JSON.stringify(custom))}catch(e){}return layout()}
+    if(id==='rst'){custom={};return layout()}
+    if(editing)return;
+    b.classList.add('on');
+    if(id==='joy')move(e);else if(['KeyE','Space','KeyF','KeyG','KeyC'].includes(k))doAct(k);else keys[k]=true;
+  };
+  b.onpointermove=e=>{if(e.pointerId===pid)move(e)};
+  b.onpointerup=b.onpointercancel=()=>{pid=null;b.classList.remove('on');if(id==='joy'){stick.x=stick.y=0;b.firstChild.style.transform=''}else if(k)keys[k]=false};
+}
+addEventListener('resize',layout);
+// drag on the screen to look around
+let look=null;const cv=renderer.domElement;
+cv.addEventListener('pointerdown',e=>{if(state==='world'&&!look){look={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{
+  if(!look||e.pointerId!==look.id)return;
+  const d=(e.clientX-look.x)*.006;if(drive)view.off-=d;else view.yaw-=d;
+  view.pitch=clamp(view.pitch+(e.clientY-look.y)*.005,-.35,1.1);look.x=e.clientX;look.y=e.clientY;
+});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,e=>{if(look&&e.pointerId===look.id)look=null}));
 addEventListener('keydown',e=>{if(state==='world'&&acts.some(a=>a[0]===e.code)){e.preventDefault();if(!e.repeat)doAct(e.code)}});
-function place0(){drive=null;act={};const n=myId*4;P={x:6+n,z:45,a:0,y:0,vy:0,walk:0};mine.position.set(14+n,0,45);mine.rotation.y=0}
+function place0(){drive=null;act={};const n=myId*4;P={x:6+n,z:45,a:0,y:0,vy:0,walk:0};mine.position.set(14+n,0,45);mine.rotation.y=0;view.off=view.yaw=0;view.pitch=.3;release();layout()}
 function enterWorld(){
   initAudio();mode='open';state='world';sound();place0();
   Object.values(peers).forEach(p=>W.remove(p.g));peers={};
@@ -759,7 +820,9 @@ function step(dt){
     drive.v+=(f*(run?55:34)-drive.v)*Math.min(1,dt*(f?1.2:2));v=drive.v;
     P.a+=t*dt*1.8*clamp(v/12,-1,1);
   }else{
-    v=act.k==='KeyC'?0:f*(run?14:7);P.a+=t*dt*2.6;
+    const mx=stick.x-t,my=stick.y+f,m=Math.min(1,Math.hypot(mx,my));
+    v=act.k==='KeyC'||m<.12?0:m*(run?15:10);
+    if(v){const c=Math.cos(view.yaw),n=Math.sin(view.yaw);P.a=Math.atan2(-(-n*my+c*mx),-(-c*my-n*mx))}
   }
   const x=P.x-Math.sin(P.a)*v*dt,z=P.z-Math.cos(P.a)*v*dt;
   if(!blocked(x,z)){P.x=x;P.z=z}else if(drive)drive.v=0;
@@ -784,9 +847,11 @@ function step(dt){
     else if(act.k==='KeyG'){hero.arms[1].rotation.z=2.6+Math.sin(act.t*12)*.35;if(act.t>2)act={}}
     else{hero.body.rotation.x=-Math.PI/2;hero.body.position.y=.35}
   }
-  const d=drive?13:8,near=Math.max(0,1-Math.min(Math.hypot(P.x,P.z),Math.hypot(P.x,P.z-305))/50);
-  camera.position.set(P.x+Math.sin(P.a)*d,drive?6:4.5,P.z+Math.cos(P.a)*d);
-  camera.lookAt(P.x,1.5+near*13,P.z);camera.fov=camera.aspect<1?78:65;camera.updateProjectionMatrix();
+  const d=drive?13:9,a=drive?P.a+view.off:view.yaw,q=view.pitch,h=Math.cos(Math.max(0,q))*d;
+  camera.position.set(P.x+Math.sin(a)*h,Math.max(1,2+Math.sin(q)*d),P.z+Math.cos(a)*h);
+  camera.lookAt(P.x,2+Math.max(0,.25-q)*22,P.z);
+  
+camera.fov=camera.aspect<1?78:65;camera.updateProjectionMatrix();
   if(net){
     if((tick+=dt)>.06){tick=0;send({t:'p',w:1,id:myId,x:P.x,y:P.y,z:P.z,a:P.a,c:!!drive})}
     for(const id in peers)if(performance.now()-peers[id].at>4000){W.remove(peers[id].g);delete peers[id]}
