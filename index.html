@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>CARNEO</title>
+<title>NEON RUSH</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;1,700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -56,38 +56,6 @@ input{font:22px inherit;padding:8px;text-align:center;user-select:text;-webkit-u
 .touch #by{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px}
 #speedo{bottom:22px}
 .pad.always{display:flex;z-index:4}
-.logo{width:clamp(54px,17vh,120px);height:auto;overflow:visible;filter:drop-shadow(0 0 10px #ff2bd6)}
-.logo .ring{stroke-dasharray:420;animation:draw 1.3s ease-out both}
-.logo .c{stroke-dasharray:200;animation:draw 1s .5s ease-out both}
-.logo .bolt{animation:zoom .6s 1.1s both;transform-origin:60px 60px}
-@keyframes draw{from{stroke-dashoffset:420}}
-@keyframes zoom{from{opacity:0;transform:translateX(-50px) scale(.3)}}
-.brand{display:flex;gap:14px;align-items:center;justify-content:center}
-#screen h1,#intro h1{font-size:min(10vw,17vh,100px);letter-spacing:.06em;white-space:nowrap}
-.hello{display:flex;gap:12px;align-items:center;text-align:left;animation:slide .7s 1.3s both}
-.avatar{width:clamp(60px,20vh,110px);height:auto;flex-shrink:0;animation:bob 2.4s ease-in-out infinite}
-.hello p{border:2px solid #22e8ff;border-radius:14px;padding:8px 14px;background:#070518cc;font-size:15px}
-@keyframes bob{50%{transform:translateY(-6px)}}
-@keyframes slide{from{opacity:0;transform:translateX(-60px)}}
-#intro{position:fixed;inset:0;z-index:8;background:radial-gradient(circle,#2a0f55,#070518 70%);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:3vh;overflow:auto;padding:12px;transition:opacity .6s}
-#intro.out{opacity:0;pointer-events:none}
-#intro button{animation:slide .5s 1.8s both}
-#rotate{display:none;position:fixed;inset:0;z-index:10;background:#070518;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:30px}
-.phone{width:54px;height:96px;border:4px solid #22e8ff;border-radius:10px;animation:turn 1.8s ease-in-out infinite}
-@keyframes turn{0%,20%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
-@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
-.stack{display:flex;flex-direction:column;gap:10px;align-items:center}
-.pad button[data-k=KeyW]{width:96px;height:96px;background:#22e8ff55}
-#driftBtn{display:none}
-.world #driftBtn{display:block;border-color:#ffb000;box-shadow:0 0 12px #ffb00099}
-.world #dist,.world #time,.world #track{display:none}
-.world .hud{text-shadow:0 2px 6px #000}
-.world .pad button{background:#07051888}
-.world .pad button.on{background:#ff2bd6cc}
-#mini{display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(120px,28vh);height:min(120px,28vh);border:2px solid #fff;border-radius:50%;pointer-events:none}
-.world #mini{display:block}
-#note{position:fixed;top:40%;width:100%;text-align:center;font:italic 700 24px 'Chakra Petch',sans-serif;text-shadow:0 2px 8px #000;pointer-events:none}
-#note:empty,body:not(.world) #note{display:none}
 </style>
 </head>
 <body>
@@ -99,19 +67,30 @@ input{font:22px inherit;padding:8px;text-align:center;user-select:text;-webkit-u
 <div class="hud" id="fx"></div>
 <div class="hud" id="big"></div>
 <div class="pad" id="left"><button data-k="KeyA" aria-label="Steer left">◀</button><button data-k="KeyD" aria-label="Steer right">▶</button></div>
-<div class="pad" id="right"><div class="stack" id="stack1"><button data-k="KeyS">▼<br>Brake</button></div><div class="stack"><button data-k="ShiftLeft">Nitro</button><button data-k="KeyW" aria-label="Move forward">▲<br>Forward</button></div></div>
+<div class="pad" id="right"><button data-k="KeyS">Brake</button><div style="display:flex;flex-direction:column;gap:10px"><button data-k="ShiftLeft">Nitro</button><button data-k="KeyW">Gas</button></div></div>
 <div class="pad" id="util"><button id="re" aria-label="Restart">↻</button><button id="mu" aria-label="Mute">♪</button></div>
+<style>
+#load{position:fixed;inset:0;z-index:20;background:#070518;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#load svg{width:min(360px,80vw);animation:bump .25s infinite alternate}
+#road{width:100%;height:8px;background:repeating-linear-gradient(90deg,#ffb000 0 50px,transparent 50px 100px);animation:go .25s linear infinite;margin-top:-26px}
+#prog{width:min(300px,70vw);height:8px;border:1px solid #22e8ff}#prog i{display:block;height:100%;background:#22e8ff;animation:fill 5s linear forwards}
+@keyframes go{to{background-position:-100px 0}}@keyframes bump{to{transform:translateY(3px)}}@keyframes fill{from{width:0}to{width:100%}}
+.row.menu{flex-direction:column;width:min(320px,86vw)}
+#screen.home{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' fill='none' stroke='%2322e8ff' stroke-width='3' opacity='.3'%3E%3Cpath d='M10 80L25 58L65 52L88 30H135L160 55L190 62V80H172M140 80H68M36 80H10'/%3E%3Ccircle cx='52' cy='82' r='15'/%3E%3Ccircle cx='156' cy='82' r='15'/%3E%3C/svg%3E") center/min(95vw,700px) no-repeat,#070518aa}
+.world #pos,.world #dist,.world #time,.world #speedo,.world #nitro,.world #fx,.world #big{display:none}
+#acts{display:none;position:fixed;left:6px;right:6px;bottom:calc(200px + env(safe-area-inset-bottom,0px));justify-content:center;gap:6px;z-index:2}
+.world #acts{display:flex}#acts button{font-size:13px;padding:10px 9px}
+</style>
+<div id="load"><h1>NEON RUSH</h1><svg viewBox="0 0 200 100"><path d="M8 70L22 48L60 43L84 22H132L158 46L192 54V70Z" fill="#e1061f"/><path d="M70 43L88 28H128L146 44Z" fill="#9fe8ff"/><g fill="#111" stroke="#ccd" stroke-width="5"><circle cx="50" cy="72" r="15"/><circle cx="155" cy="72" r="15"/></g></svg><div id="road"></div><div id="prog"><i></i></div><p>Loading...</p></div>
+<div id="acts"></div>
 <div id="screen">
-<h1 id="title">CARNEO</h1>
+<h1 id="title">NEON RUSH</h1>
 <p id="msg">3 km. Five rivals. Finish first.<br><br>W accelerate, S brake, A/D steer, Shift nitro, R restart, M mute<br>On a phone, use the on-screen buttons</p>
 <button id="go">Start race</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const LOGO=`<svg class="logo" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ring" d="M60 6L107 33V87L60 114L13 87V33Z" stroke="#22e8ff" stroke-width="6"/><path class="c" d="M82 40C68 26 34 32 34 60S68 94 82 80" stroke="#ff2bd6" stroke-width="13"/><path class="bolt" d="M56 46L74 60L56 74M74 46L92 60L74 74" stroke="#ffb000" stroke-width="7"/></svg>`;
-const AVATAR=`<svg class="avatar" viewBox="0 0 100 110" aria-label="Neo, your co-driver"><path d="M14 110C16 84 32 78 50 78S84 84 86 110Z" fill="#ff2bd6"/><path d="M42 80L50 96L58 80Z" fill="#fff"/><circle cx="50" cy="46" r="38" fill="#22e8ff"/><path d="M44 9H56L60 30H40Z" fill="#ff2bd6"/><rect x="17" y="34" width="66" height="32" rx="15" fill="#0b0724"/><circle cx="37" cy="49" r="5" fill="#fff"/><circle cx="63" cy="49" r="5" fill="#fff"/><path d="M24 41L44 37" stroke="#ffffff66" stroke-width="3" stroke-linecap="round"/><path d="M40 72Q50 80 60 72" stroke="#0b0724" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="12" cy="50" r="7" fill="#ffb000"/><circle cx="88" cy="50" r="7" fill="#ffb000"/></svg>`;
-const letters=()=>[...'CARNEO'].map((l,i)=>`<b style="animation-delay:${.3+i*.1}s">${l}</b>`).join('');
 if(!window.THREE)$('msg').textContent='Three.js could not load. Check your internet connection and reload.';
 const T=THREE;let FINISH=3000;const rnd=(a,b)=>a+Math.random()*(b-a), clamp=T.MathUtils.clamp;
 const renderer=new T.WebGLRenderer({antialias:true});
@@ -442,8 +421,6 @@ reset();$('big').textContent='';
 function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min((now-last)/1000,.04);last=now;
-  if(!net&&$('rotate')&&getComputedStyle($('rotate')).display!=='none')return;
-  if(window.worldFrame&&worldFrame(dt,now))return;
   update(dt);
   for(const c of cars){
     c.mesh.position.set(cx(c.s)+c.d,0,-c.s);
@@ -475,7 +452,7 @@ function frame(now){
   $('km').textContent=`${(Math.min(me.s,FINISH)/1000).toFixed(2)} / ${(FINISH/1000).toFixed(2)} km`;
   $('time').textContent=clock.toFixed(1)+' s';
   $('fill').style.width=nitro+'%';
-  gauge();window.menuCam&&menuCam(now);
+  gauge();menuCam(now);
   renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
@@ -562,13 +539,13 @@ start=function(){
 function panel(html,actions){
   state=state==='over'?'over':'menu';
   const s=$('screen');s.style.display='flex';
-  s.innerHTML=`<div class="brand">${LOGO}<h1>${letters()}</h1></div><p>Coins: ${god?'∞':save.coins}${god?' (host mode)':''}</p>${html}<div class="row"></div>`;
+  s.innerHTML=`<h1>${'NEON RUSH'.split('').map((l,i)=>`<b style="animation-delay:${i*.08}s">${l===' '?'&nbsp;':l}</b>`).join('')}</h1><p>Coins: ${god?'∞':save.coins}${god?' (host mode)':''}</p>${html}<div class="row"></div>`;
   for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;b.onclick=fn;s.lastChild.appendChild(b)}
 }
 function leave(){const p=peer;peer=null;net=null;conns=[];ids=[0];myId=0;if(p)p.destroy()}
 function home(){
   leave();state='menu';mode='stage';reset();state='menu';$('big').textContent='';
-  panel(`<div class="hello" style="animation-delay:0s">${AVATAR}<p>Where to, driver?</p></div>`,[['Stages',()=>maps('stage')],['Open world',()=>World.enter()],['Multiplayer',multi],['Shop',shop]]);
+  panel('',[['Stages',()=>maps('stage')],['Open world',()=>maps('open')],['Multiplayer',multi],['Shop',shop]]);
 }
 function maps(m){
   panel('<p>Choose a map</p>',[...MAPS.map((x,i)=>[x[0],()=>{map=i;mode=m;m==='open'?launch():stages()}]),['Back',home]]);
@@ -676,301 +653,174 @@ addEventListener('keydown',e=>{if(e.code==='Escape')home()});
 home();
 </script>
 <script>
-// ===== CARNEO open world =====
-(()=>{
-const W=1400,HALF=W/2,LAKE={x:-230,z:-170,r:120},VOL={x:300,z:-300,r:230,h:125},LAVA={x:175,z:-120,r:38};
-const dist=(x,z,p)=>Math.hypot(x-p.x,z-p.z);
-const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
-const riverX=z=>-60+75*Math.sin(z/115)+25*Math.sin(z/47);
-// lava stream from the crater to the lava lake
-const flow=[];for(let i=0;i<=30;i++){const t=i/30;flow.push({x:VOL.x+(LAVA.x-VOL.x)*t+Math.sin(t*9)*9,z:VOL.z+(LAVA.z-VOL.z)*t})}
-const loopR=a=>265+45*Math.sin(a*3)+22*Math.cos(a*5);          // dirt road circuit
-const roadDist=(x,z)=>Math.abs(Math.hypot(x,z-20)-loopR(Math.atan2(z-20,x)));
-function height(x,z){
-  let h=7+7*Math.sin(x/83)*Math.cos(z/97)+4*Math.sin((x+z)/41)+1.5*Math.cos((x-z)/19);
-  h=h*(1-.75*(1-smooth(5,28,roadDist(x,z))))+1.2;                // smoother near road
-  h=h*smooth(25,90,Math.hypot(x,z-285))+4*(1-smooth(25,90,Math.hypot(x,z-285))); // flat start
-  const lake=1-smooth(LAKE.r*.55,LAKE.r*1.15,dist(x,z,LAKE));h=h*(1-lake)-6*lake;
-  const river=(1-smooth(7,24,Math.abs(x-riverX(z))))*(z<170?1:1-smooth(170,215,z));
-  const ford=1-smooth(8,26,roadDist(x,z));                       // bridge-like crossings
-  h=h*(1-river)+(-3.5*(1-ford)+1.6*ford)*river;
-  const dv=dist(x,z,VOL);
-  if(dv<VOL.r){const t=1-dv/VOL.r;h=Math.max(h,4+VOL.h*Math.pow(t,1.7));if(dv<34)h=Math.min(h,4+VOL.h*Math.pow(1-34/VOL.r,1.7)-9*(1-smooth(20,34,dv)))}
-  const dl=dist(x,z,LAVA);if(dl<LAVA.r*1.6){const k=smooth(LAVA.r,LAVA.r*1.6,dl);h=2.2*(1-k)+h*k}
-  const edge=smooth(HALF-150,HALF,Math.max(Math.abs(x),Math.abs(z)));
-  return h+edge*(70+25*Math.sin(x/37)*Math.cos(z/29));
-}
-const flowDist=(x,z)=>Math.min(...flow.map(p=>dist(x,z,p)));
-const onLava=(x,z)=>dist(x,z,LAVA)<LAVA.r-1||dist(x,z,VOL)<22||flowDist(x,z)<6;
-
-let world,cam,water,lavaTex,car,carType,built=false,active=false;
-const trees=new Map(),birds=[],smoke=[],skids=[],clouds=[];
-const P={x:0,z:285,h:0,vx:0,vz:0,steer:0,slip:0};
-let drift=0,travelled=0,msgT=0,skidI=0,smokeT=0,mapBg;
-
-function colour(x,z,h){
-  const c=new T.Color();
-  if(dist(x,z,VOL)<VOL.r*.8)c.set(h>80?0x2a1c1c:0x41302e);
-  else if(dist(x,z,LAVA)<LAVA.r*1.7)c.set(0x3a2a26);
-  else if(h<1.3)c.set(0xd9c27e);
-  else if(h>62)c.set(0xf2f4f8);
-  else if(h>30)c.set(0x7d7468);
-  else c.set(0x4f9a3a).offsetHSL(0,0,.05*Math.sin(x/23)*Math.cos(z/31));
-  if(roadDist(x,z)<8&&h>.8&&dist(x,z,LAVA)>LAVA.r*1.3)c.set(0x9a7a52);
-  return c;
-}
-function lavaMaterial(){
-  const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
-  g.fillStyle='#e8410a';g.fillRect(0,0,128,128);
-  for(let i=0;i<220;i++){g.fillStyle=['#ffd21f','#ff7a00','#8a1500','#ffb000'][i%4];g.beginPath();g.arc(rnd(0,128),rnd(0,128),rnd(2,10),0,7);g.fill()}
-  lavaTex=new T.CanvasTexture(c);lavaTex.wrapS=lavaTex.wrapT=T.RepeatWrapping;lavaTex.repeat.set(2,2);
-  return new T.MeshBasicMaterial({map:lavaTex,side:T.DoubleSide});
-}
-const lambert=(c,o={})=>new T.MeshLambertMaterial(Object.assign({color:c},o));
-const put=(geo,mat,x,y,z)=>mesh(geo,mat,x,y,z,world);
-
-function build(){
-  built=true;world=new T.Scene();world.background=new T.Color(0x86c5f2);world.fog=new T.Fog(0xb4dbf5,180,760);
-  cam=new T.PerspectiveCamera(65,innerWidth/innerHeight,.5,2000);
-  world.add(new T.HemisphereLight(0xcfe8ff,0x4a5a30,.85));
-  const s=new T.DirectionalLight(0xfff1d0,.85);s.position.set(-4,8,3);world.add(s);
-  halo(0xfff3b0,260,-600,420,-900,world,.95).material.fog=false;
-  // terrain
-  const g=new T.PlaneGeometry(W,W,280,280);g.rotateX(-Math.PI/2);
-  const pos=g.attributes.position,cols=[];
-  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),h=height(x,z);pos.setY(i,h);const c=colour(x,z,h);cols.push(c.r,c.g,c.b)}
-  g.setAttribute('color',new T.Float32BufferAttribute(cols,3));g.computeVertexNormals();
-  put(g,new T.MeshLambertMaterial({vertexColors:true}),0,0,0);
-  // water
-  const wg=new T.PlaneGeometry(W,W,90,90);wg.rotateX(-Math.PI/2);
-  water=put(wg,new T.MeshPhongMaterial({color:0x1e88c8,transparent:true,opacity:.82,shininess:120,specular:0xffffff,flatShading:true}),0,0,0);
-  // lava
-  const lm=lavaMaterial();
-  const disc=(r,x,y,z)=>{put(new T.CircleGeometry(r,40),lm,x,y,z).rotation.x=-Math.PI/2};
-  disc(LAVA.r,LAVA.x,2.7,LAVA.z);disc(27,VOL.x,height(VOL.x,VOL.z)+3,VOL.z);
-  const v=[],uv=[];
-  const dx=LAVA.x-VOL.x,dz=LAVA.z-VOL.z,l=Math.hypot(dx,dz),nx=-dz/l*6,nz=dx/l*6;
-  const pts=[];for(let i=0;i<=120;i++){const t=i/120;pts.push({x:VOL.x+dx*t+Math.sin(t*9)*9,z:VOL.z+dz*t,t})}
-  for(let i=0;i<120;i++){
-    const a=pts[i],b=pts[i+1];
-    const q=(p,k)=>{const x=p.x+nx*k,z=p.z+nz*k;return[[x,height(x,z)+.9,z],[k,p.t*9]]};
-    for(const [p,w] of[q(a,-1),q(a,1),q(b,-1),q(a,1),q(b,1),q(b,-1)]){v.push(...p);uv.push(...w)}
+setTimeout(()=>$('load').remove(),5000);
+const W=new T.Scene();W.background=new T.Color(0x87bdea);W.fog=new T.Fog(0x87bdea,120,520);
+W.add(new T.HemisphereLight(0xffffff,0x556644,.85));const ws=new T.DirectionalLight(0xfff0d0,.7);ws.position.set(3,8,5);W.add(ws);
+const M=(c,f)=>new T.MeshStandardMaterial({color:c,roughness:.85,flatShading:!!f});
+const ball=new T.SphereGeometry(1,20,14),tube=new T.CylinderGeometry(1,1,1,14);
+const add=(g,m,p,x,y,z,sx,sy,sz)=>{const o=mesh(g,m,x,y,z,p);o.scale.set(sx,sy,sz);return o};
+const solids=[];
+const block=(m,x,z,w,h,d)=>{add(box,m,W,x,h/2,z,w,h,d);solids.push([x-w/2-1,x+w/2+1,z-d/2-1,z+d/2+1])};
+// person: faces +z, feet at y=0
+function human(skin,hair,shirt,pant,lip,eye){
+  const h=new T.Group(),body=new T.Group();h.add(body);h.body=body;
+  const limb=(x,y,len,r,m,end)=>{const p=new T.Group();p.position.set(x,y,0);body.add(p);add(tube,m,p,0,-len/2,0,r,len,r);add(ball,end,p,0,-len,.04,r*1.2,r,r*1.5);return p};
+  h.legs=[-.18,.18].map(x=>limb(x,.95,.85,.13,pant,hair));
+  add(tube,shirt,body,0,1.35,0,.36,.85,.24);add(ball,shirt,body,0,1.72,0,.45,.18,.25);
+  h.arms=[-.5,.5].map(x=>limb(x,1.7,.75,.1,shirt,skin));
+  for(const x of[-1,1])add(box,shirt,body,x*.13,1.81,.19,.22,.07,.14).rotation.z=x*.5;
+  add(tube,skin,body,0,1.85,0,.14,.2,.14);
+  const f=new T.Group();f.position.y=2.2;body.add(f);
+  const b=(m,x,y,z,sx,sy,sz,rz=0)=>{add(ball,m,f,x,y,z,sx,sy,sz).rotation.z=rz};
+  b(skin,0,0,0,.33,.39,.31);b(skin,0,-.14,.03,.31,.25,.29);
+  for(const x of[-1,1]){
+    b(skin,x*.33,-.03,0,.05,.1,.06);b(eye,x*.125,.02,.29,.062,.028,.03);b(skin,x*.125,.048,.29,.085,.028,.045);
+    add(box,hair,f,x*.135,.105,.305,.17,.035,.04).rotation.z=-x*.07;b(skin,x*.055,-.105,.315,.045,.038,.045);
   }
-  const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(v,3));lg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-  put(lg,lm,0,0,0);
-  for(let i=0;i<14;i++)halo(0x6d625f,rnd(30,70),VOL.x+rnd(-20,20),VOL.h+i*7,VOL.z+rnd(-20,20),world,.45).material.blending=T.NormalBlending;
-  halo(0xff5a00,130,VOL.x,height(VOL.x,VOL.z)+22,VOL.z,world,.7);
-  halo(0xff5a00,90,LAVA.x,7,LAVA.z,world,.35);
-  plantTrees();plantRocks();makeBirds();
-  for(let i=0;i<28;i++){const c=new T.Group();world.add(c);c.position.set(rnd(-HALF,HALF),rnd(150,230),rnd(-HALF,HALF));
-    for(let j=0;j<5;j++){const m=mesh(new T.SphereGeometry(rnd(9,17),8,6),lambert(0xffffff,{emissive:0x777788}),j*13-26,rnd(-3,3),rnd(-7,7),c);m.scale.y=.55}clouds.push(c)}
-  const puff=new T.SphereGeometry(.7,7,5);
-  for(let i=0;i<70;i++){const m=put(puff,new T.MeshBasicMaterial({color:0xdddddd,transparent:true,opacity:0,depthWrite:false}),0,-50,0);m.life=0;smoke.push(m)}
-  const mark=new T.PlaneGeometry(.35,1.6);mark.rotateX(-Math.PI/2);
-  const ink=new T.MeshBasicMaterial({color:0x151515,transparent:true,opacity:.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4});
-  for(let i=0;i<500;i++){const m=put(mark,ink,0,-50,0);m.rotation.order='YXZ';skids.push(m)}
-  // minimap picture
-  mapBg=document.createElement('canvas');mapBg.width=mapBg.height=140;const mg=mapBg.getContext('2d');
-  for(let i=0;i<140;i+=2)for(let j=0;j<140;j+=2){const x=i*10-HALF+10,z=j*10-HALF+10,h=height(x,z);
-    mg.fillStyle=onLava(x,z)?'#ff5a00':h<0?'#1e88c8':'#'+colour(x,z,h).getHexString();mg.fillRect(i,j,2,2)}
+  b(skin,0,-.04,.305,.042,.11,.055);b(skin,0,-.1,.335,.062,.052,.062);
+  b(lip,0,-.19,.3,.11,.026,.04);b(lip,0,-.232,.295,.095,.033,.04);
+  b(hair,0,.16,-.07,.38,.3,.34);b(hair,-.14,.27,.1,.27,.13,.24,.45);b(hair,.1,.36,.08,.3,.16,.26,.12);
+  b(hair,.27,.28,.02,.17,.15,.22,-.5);b(hair,-.27,.16,.14,.1,.17,.14,.3);b(hair,.39,.33,.04,.14,.035,.06,.6);b(hair,.32,.08,-.02,.07,.2,.16);
+  return h;
 }
-function plantTrees(){
-  const spots=[];
-  for(let i=0;i<9000&&spots.length<1100;i++){
-    const x=rnd(-HALF+60,HALF-60),z=rnd(-HALF+60,HALF-60),h=height(x,z);
-    if(h<2||h>40||roadDist(x,z)<15||dist(x,z,VOL)<VOL.r*.85||dist(x,z,LAVA)<LAVA.r*2||Math.hypot(x,z-285)<35)continue;
-    if(Math.sin(x/61)*Math.cos(z/53)<-.15&&Math.random()<.85)continue;   // meadows
-    spots.push({x,z,h,s:rnd(.8,1.6),pine:h>15||Math.random()<.45});
+function sign(x,y,z,parent){
+  const c=document.createElement('canvas');c.width=512;c.height=200;const g=c.getContext('2d');
+  g.fillStyle='#55514b';g.fillRect(0,0,512,200);g.fillStyle='#fff4d0';g.textAlign='center';
+  g.font='bold 56px sans-serif';g.fillText('HARSH VARDHAN',256,82);g.font='bold 60px sans-serif';g.fillText('हर्षवर्धन',256,162);
+  mesh(new T.PlaneGeometry(8,3.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}),x,y,z,parent);
+}
+const stone=M(0xaaa79f,1),dark=M(0x76736c,1),mid=M(0x928f87,1);
+function statue(x,z,ry){
+  const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;W.add(g);
+  add(box,dark,g,0,.5,0,14,1,14);add(box,stone,g,0,2.6,0,9,3.4,9);sign(0,2.6,4.55,g);
+  const h=human(stone,dark,mid,dark,mid,dark);h.scale.setScalar(7);h.position.y=4.3;g.add(h);
+  solids.push([x-8,x+8,z-8,z+8]);
+}
+// ground, roads, city
+add(box,M(0x6f9a55),W,0,-.6,60,900,1,900);
+const road=M(0x333338),walls=[0xd8c3a0,0xb5654a,0x7f97ad,0xd9d9d2,0x6e8f7a].map(c=>M(c)),pane=M(0x27384d);
+for(let k=-200;k<=200;k+=80){add(box,road,W,k,-.05,0,14,.1,414);add(box,road,W,0,-.04,k,414,.1,14)}
+add(box,road,W,40,-.03,250,14,.1,100);
+for(let x=-160;x<=160;x+=80)for(let z=-160;z<=160;z+=80){
+  if(!x&&!z)continue;
+  for(const dx of[-17,17])for(const dz of[-17,17]){
+    const h=rnd(10,36),m=walls[Math.random()*5|0];block(m,x+dx,z+dz,24,h,24);
+    for(let y=4;y<h-2;y+=5)add(box,pane,W,x+dx,y,z+dz,24.2,2,24.2);
   }
-  const inst=(geo,mat,list,dy,colors)=>{
-    const m=new T.InstancedMesh(geo,mat,list.length),o=new T.Object3D();
-    list.forEach((t,i)=>{o.position.set(t.x,t.h+dy*t.s-.3,t.z);o.scale.setScalar(t.s);o.rotation.y=i;o.updateMatrix();m.setMatrixAt(i,o.matrix);
-      if(colors)m.setColorAt(i,new T.Color(colors[i%colors.length]))});
-    m.frustumCulled=false;world.add(m);
-  };
-  inst(new T.CylinderGeometry(.35,.55,4,6),lambert(0x6b4423),spots,2);
-  const pines=spots.filter(t=>t.pine),leafy=spots.filter(t=>!t.pine);
-  inst(new T.ConeGeometry(2.8,6,8),lambert(0xffffff),pines,5.5,[0x1f6b35,0x2a7d3f,0x175c30]);
-  inst(new T.ConeGeometry(2,4.5,8),lambert(0xffffff),pines,8,[0x2f8a46,0x237a3a]);
-  inst(new T.IcosahedronGeometry(2.8,0),lambert(0xffffff,{flatShading:true}),leafy,5.6,[0x5fae32,0x84bd2f,0x3f9a3c,0xd98a1f]);
-  for(const t of spots){const k=(t.x/20|0)+','+(t.z/20|0);(trees.get(k)||trees.set(k,[]).get(k)).push(t)}
 }
-function plantRocks(){
-  const geo=new T.DodecahedronGeometry(1,0),mat=lambert(0x8a8580,{flatShading:true});
-  for(let i=0;i<220;i++){const x=rnd(-600,600),z=rnd(-600,600),h=height(x,z);if(roadDist(x,z)<12||onLava(x,z)||Math.hypot(x,z-285)<30)continue;
-    const r=put(geo,mat,x,h,z);r.scale.set(rnd(.4,1.6),rnd(.3,1),rnd(.4,1.6));r.rotation.y=i}
+add(box,M(0xc9c2b0),W,0,0,0,64,.1,64);statue(0,0,0);
+// farmhouse
+const wood=M(0x8a5a32),red=M(0x9c3328,1),leaf=M(0x2f7a3a,1);
+block(M(0xf0e2c0),-34,320,24,10,18);add(new T.ConeGeometry(1,1,4),red,W,-34,14,320,19,8,15).rotation.y=Math.PI/4;
+add(box,wood,W,-34,3,310.8,4,6,.4);block(red,34,325,18,12,16);
+for(let i=0;i<12;i++)add(box,M(i%2?0xd8b23c:0x6b4a2a),W,-70+i*3.4,.05,270,2,.3,40);
+for(let x=-80;x<=80;x+=8){add(box,wood,W,x,1,350,.5,2,.5);add(box,wood,W,x,1.5,350,8,.25,.2)}
+for(let i=0;i<60;i++){const x=(i%2?1:-1)*rnd(62,190),z=rnd(225,400);add(tube,wood,W,x,2,z,.6,4,.6);add(ball,leaf,W,x,6,z,3,3.5,3)}
+statue(0,305,Math.PI);
+// vehicles
+const rides=[];
+function ride(o,x0,z0,x1,z1,v){W.add(o);rides.push({g:o,p:[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],i:1,v});o.position.set(x0,0,z0);return o}
+const mine=makeCar(0xe1061f);W.add(mine);rides.push({g:mine,v:0});
+[[-163,-163,163,163],[-83,-83,83,83],[-3,-197,197,3],[-197,3,-3,197]].forEach((r,k)=>{
+  for(let j=0;j<3;j++){const c=makeCar(colors[(k+j*2)%6]);const o=ride(c,...r,14+j*3+k);const q=rides[rides.length-1],a=q.p[j],n=q.p[j+1];o.position.set((a[0]+n[0])/2,0,(a[1]+n[1])/2);q.i=(j+1)%4}
+});
+function big(col,len,hi,x0,z0,x1,z1){const g=new T.Group();add(box,M(col),g,0,hi/2+.6,.6,2.6,hi,len);add(box,pane,g,0,2,-len/2-.2,2.6,2.6,1.8);for(const x of[-1.3,1.3])for(const z of[-len/2,len/2])add(tyre,black,g,x,.6,z,1.3,1.2,1.3).rotation.z=Math.PI/2;g.wheels=[];ride(g,x0,z0,x1,z1,10)}
+big(0xf0a020,9,3,-123,-123,123,123);big(0x2868c0,7,2.4,-43,-43,43,43);big(0x2e8b3a,3,1.6,-72,240,72,345);
+// player
+const skin=M(0xb98260),hairM=M(0x17100d),hero=human(skin,hairM,M(0x1c1c20),M(0x2b3a55),M(0xa8645c),hairM);W.add(hero);
+let P,drive=null,act={},peers={};
+const acts=[['KeyE','Car in/out'],['Space','Jump'],['KeyF','Punch'],['KeyG','Wave'],['KeyC','Lie down']];
+function doAct(k){
+  if(state!=='world')return;
+  if(k==='KeyE'){
+    if(drive){drive.v=0;P.x=drive.g.position.x+Math.cos(P.a)*3.5;P.z=drive.g.position.z-Math.sin(P.a)*3.5;drive=null;return}
+    const r=rides.find(r=>Math.hypot(r.g.position.x-P.x,r.g.position.z-P.z)<8);
+    if(r){drive=r;r.p=null;r.v=0;P.x=r.g.position.x;P.z=r.g.position.z;P.a=r.g.rotation.y;P.y=0;act={}}
+    return;
+  }
+  if(drive)return;
+  if(k==='Space'){if(!P.y){P.vy=8;act={}}}
+  else if(k==='KeyC')act=act.k===k?{}:{k,t:0};
+  else act={k,t:0};
 }
-function makeBirds(){
-  const wing=side=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,0,-.5,side*2.4,0,.4,0,0,.5],3));return g};
-  const L=wing(-1),R=wing(1),dark=new T.MeshBasicMaterial({color:0x1d1d28,side:T.DoubleSide}),white=new T.MeshBasicMaterial({color:0xf5f5f5,side:T.DoubleSide});
-  const centres=[[0,240,28],[-230,-170,20],[120,60,40],[-120,200,32]];
-  centres.forEach(([x,z,y],f)=>{for(let i=0;i<9;i++){
-    const b=new T.Group();world.add(b);
-    b.w=[mesh(L,f%2?white:dark,0,0,0,b),mesh(R,f%2?white:dark,0,0,0,b)];
-    Object.assign(b,{cx:x,cz:z,y:y+rnd(-4,4),r:35+i*3+f*4,a:f+i*.13+rnd(0,.1),p:rnd(0,7)});birds.push(b)}});
+for(const [k,l] of acts){const b=document.createElement('button');b.textContent=l;b.onpointerdown=e=>{e.preventDefault();doAct(k)};$('acts').appendChild(b)}
+addEventListener('keydown',e=>{if(state==='world'&&acts.some(a=>a[0]===e.code)){e.preventDefault();if(!e.repeat)doAct(e.code)}});
+function place0(){drive=null;act={};const n=myId*4;P={x:6+n,z:45,a:0,y:0,vy:0,walk:0};mine.position.set(14+n,0,45);mine.rotation.y=0}
+function enterWorld(){
+  initAudio();mode='open';state='world';sound();place0();
+  Object.values(peers).forEach(p=>W.remove(p.g));peers={};
+  document.body.classList.add('world');$('screen').style.display='none';document.activeElement.blur();
 }
-
-// HUD
-const mini=document.createElement('canvas');mini.id='mini';mini.width=mini.height=140;document.body.appendChild(mini);
-const note=document.createElement('div');note.id='note';document.body.appendChild(note);
-const say=(t,s=1.6)=>{note.textContent=t;msgT=s};
-function respawn(why){Object.assign(P,{x:0,z:285,h:0,vx:0,vz:0,steer:0});drift=0;if(why)say(why,2.5);if(cam)cam.position.set(0,10,300)}
-
-function useCar(){
-  if(car&&carType===save.car)return;
-  if(car)world.remove(car);
-  const k=CARS[save.car];carType=save.car;
-  car=save.car===3?formula(k[2]):makeCar(k[2]);car.scale.set(k[4],k[5],k[6]);
-  // road glows belong to the neon track only
-  car.children.forEach(o=>{if(o.geometry&&o.geometry.type==='PlaneGeometry'&&o.material.transparent)o.visible=false});
-  car.rotation.order='YXZ';world.add(car);
-}
-window.World={
-  get active(){return active},
-  enter(){
-    if(!built)build();useCar();initAudio();leave();
-    active=true;mode='open';state='race';nitro=100;travelled=0;me.v=0;
-    document.body.classList.add('world');$('screen').style.display='none';$('big').textContent='';
-    for(const k in keys)keys[k]=false;document.activeElement.blur();
-    respawn();say('Explore! Hold DRIFT while turning',3.5);
-  },
-  exit(){active=false;document.body.classList.remove('world');$('fx').style.opacity=0},
-  respawn,P,height
-};
-
+const blocked=(x,z)=>Math.abs(x)>380||z<-230||z>420||solids.some(r=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3]);
 function step(dt){
-  const fwdKey=keys.KeyW||keys.ArrowUp,back=keys.KeyS||keys.ArrowDown;
-  const turn=((keys.KeyA||keys.ArrowLeft)?1:0)-((keys.KeyD||keys.ArrowRight)?1:0);
-  let fx=-Math.sin(P.h),fz=-Math.cos(P.h),vf=P.vx*fx+P.vz*fz,vl=P.vx*-fz+P.vz*fx;
-  const drifting=!!(keys.Space||keys.DriftBtn)&&Math.abs(vf)>8;
-  const boost=(keys.ShiftLeft||keys.ShiftRight)&&nitro>0&&fwdKey;
-  nitro=clamp(nitro+(boost?-25:9)*dt,0,100);
-  const under=height(P.x,P.z),wet=under<-.3,offroad=roadDist(P.x,P.z)>9;
-  const max=(boost?70:offroad?44:54)*CARS[save.car][3]*(wet?.3:1);
-  if(fwdKey&&vf<max)vf+=(boost?34:19)*(1-.5*Math.max(0,vf)/max)*dt;
-  if(back)vf-=(vf>0?40:14)*dt;
-  if(!fwdKey&&!back)vf-=Math.sign(vf)*Math.min(Math.abs(vf),7*dt);
-  if(vf>max)vf-=(vf-max)*Math.min(1,dt*(wet?4:1.2));
-  vf=Math.max(vf,-14);
-  P.steer+=(turn-P.steer)*Math.min(1,dt*8);
-  P.h+=P.steer*(drifting?2.5:1.75)*clamp(vf/14,-1,1)*(1-.3*Math.min(1,Math.abs(vf)/70))*dt;
-  vl*=Math.exp(-(drifting?1.1:7.5)*dt);                    // low side grip = drift
-  if(drifting)vf-=Math.abs(vl)*.12*dt;
-  // velocity was measured before turning, so the tail slides out
-  P.vx=fx*vf-fz*vl;P.vz=fz*vf+fx*vl;
-  // uphill slows the car, downhill speeds it up
-  P.vx-=clamp(height(P.x+2,P.z)-height(P.x-2,P.z),-6,6)*2.2*dt;
-  P.vz-=clamp(height(P.x,P.z+2)-height(P.x,P.z-2),-6,6)*2.2*dt;
-  if(!fwdKey&&!back&&Math.hypot(P.vx,P.vz)<1.5){P.vx=P.vz=0}
-  let nx=clamp(P.x+P.vx*dt,-HALF+70,HALF-70),nz=clamp(P.z+P.vz*dt,-HALF+70,HALF-70);
-  const gx=nx/20|0,gz=nz/20|0;
-  for(let i=gx-1;i<=gx+1;i++)for(let j=gz-1;j<=gz+1;j++)for(const t of trees.get(i+','+j)||[]){
-    const d=Math.hypot(nx-t.x,nz-t.z),r=1.5+.4*t.s;
-    if(d<r&&d>.001){const ux=(nx-t.x)/d,uz=(nz-t.z)/d,into=P.vx*ux+P.vz*uz;
-      nx=t.x+ux*r;nz=t.z+uz*r;
-      if(into<0){P.vx-=ux*into*1.4;P.vz-=uz*into*1.4;if(into<-8){beep(70,.25,.3,'square');P.vx*=.5;P.vz*=.5;drift=0}}}
+  const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),t=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0),run=keys.ShiftLeft||keys.ShiftRight;
+  let v;
+  if(drive){
+    drive.v+=(f*(run?55:34)-drive.v)*Math.min(1,dt*(f?1.2:2));v=drive.v;
+    P.a+=t*dt*1.8*clamp(v/12,-1,1);
+  }else{
+    v=act.k==='KeyC'?0:f*(run?14:7);P.a+=t*dt*2.6;
   }
-  const moved=Math.hypot(nx-P.x,nz-P.z);P.x=nx;P.z=nz;
-  if(onLava(P.x,P.z)){beep(110,.6,.25,'sawtooth');return respawn('LAVA! Back to start')}
-  if(height(P.x,P.z)<-2.8)return respawn('SPLASH! Too deep');
-  travelled+=moved;if(travelled>100){travelled-=100;save.coins+=10;store()}
-  P.slip=Math.abs(vl);
-  const sliding=drifting&&P.slip>5&&!wet;
-  if(sliding)drift+=P.slip*Math.abs(vf)*dt*.2;
-  else if(drift>0){const c=drift/5|0;if(c){save.coins+=c;store();say(`Drift ${drift|0} pts  +${c} coins`)}drift=0}
-  me.v=Math.abs(vf);
-  return{vf,sliding,boost,back,wet,fwdKey};
-}
-
-window.worldFrame=function(dt){
-  if(!active)return false;
-  const r=step(dt)||{vf:0};
-  fx_(r,dt);
-  const t=performance.now()/1000;
-  const fx=-Math.sin(P.h),fz=-Math.cos(P.h),rx=-fz,rz=fx;
-  const hf=height(P.x+fx*2,P.z+fz*2),hb=height(P.x-fx*2,P.z-fz*2),hr=height(P.x+rx,P.z+rz),hl=height(P.x-rx,P.z-rz);
-  const y=Math.max(height(P.x,P.z),(hf+hb)/2,-.8);
-  car.position.set(P.x,y,P.z);
-  car.rotation.set(Math.atan2(hf-hb,4),P.h,Math.atan2(hr-hl,2));
-  car.wheels.forEach(w=>w.rotation.x-=r.vf*dt/.46);
-  if(car.flames)car.flames.forEach(f=>{f.visible=!!r.boost;f.scale.y=rnd(.7,1.3)});
-  // chase camera follows the direction of travel a little, so slides are visible
-  const sp=Math.hypot(P.vx,P.vz);let ch=P.h;
-  if(sp>8&&r.vf>0){let d=Math.atan2(-P.vx,-P.vz)-P.h;d=Math.atan2(Math.sin(d),Math.cos(d));ch+=d*.5}
-  const tx=P.x+Math.sin(ch)*11,tz=P.z+Math.cos(ch)*11,ty=Math.max(y+4.6,height(tx,tz)+2.5);
-  const k=1-Math.exp(-6*dt);
-  cam.position.x+=(tx-cam.position.x)*k;cam.position.y+=(ty-cam.position.y)*k;cam.position.z+=(tz-cam.position.z)*k;
-  cam.lookAt(P.x+fx*7,y+1.4,P.z+fz*7);
-  cam.aspect=innerWidth/innerHeight;cam.fov=62+sp*.2+(r.boost?6:0);cam.updateProjectionMatrix();
-  // living scenery
-  const a=water.geometry.attributes.position;
-  for(let i=0;i<a.count;i++)a.setY(i,Math.sin(a.getX(i)*.09+t*1.6)*.22+Math.cos(a.getZ(i)*.11+t*1.3)*.2);
-  a.needsUpdate=true;
-  lavaTex.offset.set(Math.sin(t*.4)*.1,-t*.18);
-  for(const b of birds){b.a+=dt*14/b.r;const s=Math.sin(t*7+b.p)*.6;
-    b.position.set(b.cx+Math.cos(b.a)*b.r,b.y+Math.sin(t+b.p)*2,b.cz+Math.sin(b.a)*b.r);
-    b.rotation.y=Math.PI-b.a;b.w[0].rotation.z=-s;b.w[1].rotation.z=s}
-  for(const c of clouds){c.position.x+=dt*3;if(c.position.x>HALF)c.position.x=-HALF}
-  // hud
-  $('pos').textContent=drift>0?`DRIFT ${drift|0}`:'OPEN WORLD';
-  $('fill').style.width=nitro+'%';$('fx').style.opacity=r.boost?.7:0;
-  if((msgT-=dt)<=0)note.textContent='';
-  const g=mini.getContext('2d');g.drawImage(mapBg,0,0);
-  g.save();g.translate((P.x+HALF)/10,(P.z+HALF)/10);g.rotate(-P.h);
-  g.fillStyle='#ff1838';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-8);g.lineTo(5,6);g.lineTo(-5,6);g.closePath();g.stroke();g.fill();g.restore();
-  sound();gauge();
-  renderer.render(world,cam);
-  return true;
-};
-function fx_(r,dt){
-  const fx=-Math.sin(P.h),fz=-Math.cos(P.h),rx=-fz,rz=fx;
-  if((r.sliding||(r.wet&&P.slip+Math.abs(r.vf)>6))&&(smokeT+=dt)>.03){
-    smokeT=0;
-    for(const side of[-1,1]){
-      const x=P.x-fx*1.5+rx*side,z=P.z-fz*1.5+rz*side,y=Math.max(height(x,z),0);
-      const m=smoke.find(s=>s.life<=0);
-      if(m){m.life=1;m.position.set(x,y+.5,z);m.material.color.set(r.wet?0x9fd8ff:roadDist(x,z)<9?0xc9b08a:0xe4e4e4)}
-      if(r.sliding){const s=skids[skidI++%skids.length];s.position.set(x,y+.12,z);s.rotation.set(0,Math.atan2(-P.vx,-P.vz),0)}
+  const x=P.x-Math.sin(P.a)*v*dt,z=P.z-Math.cos(P.a)*v*dt;
+  if(!blocked(x,z)){P.x=x;P.z=z}else if(drive)drive.v=0;
+  for(const r of rides){
+    if(r===drive){r.g.position.set(P.x,0,P.z);r.g.rotation.y=P.a}
+    else if(r.p){
+      const [tx,tz]=r.p[r.i],dx=tx-r.g.position.x,dz=tz-r.g.position.z,d=Math.hypot(dx,dz);
+      if(!drive&&Math.hypot(r.g.position.x-P.x,r.g.position.z-P.z)<6)continue;
+      if(d<r.v*dt){r.g.position.set(tx,0,tz);r.i=(r.i+1)%4}
+      else{r.g.position.x+=dx/d*r.v*dt;r.g.position.z+=dz/d*r.v*dt;r.g.rotation.y=Math.atan2(-dx,-dz)}
     }
-    if(r.sliding&&Math.random()<.25)beep(rnd(500,700),.09,.04,'sawtooth');
+    r.g.wheels.forEach(w=>w.rotation.x-=(r===drive?v:r.v)*dt/.46);
   }
-  for(const m of smoke)if(m.life>0){m.life-=dt*1.3;m.position.y+=dt*2;m.scale.setScalar(2.6-m.life*1.8);m.material.opacity=Math.max(0,m.life)*.6}
+  P.vy-=22*dt;P.y=Math.max(0,P.y+P.vy*dt);if(!P.y)P.vy=0;
+  P.walk+=v*dt*1.3;const sw=Math.sin(P.walk)*(v?.8:0);
+  hero.visible=!drive;hero.position.set(P.x,P.y,P.z);hero.rotation.y=P.a+Math.PI;
+  hero.legs.forEach((l,i)=>l.rotation.x=i?sw:-sw);hero.arms.forEach((l,i)=>l.rotation.set(i?-sw:sw,0,0));
+  hero.body.rotation.x=0;hero.body.position.y=0;
+  if(act.k){
+    act.t+=dt;
+    if(act.k==='KeyF'){hero.arms[act.n=1].rotation.x=-1.6*Math.sin(Math.min(1,act.t/.35)*Math.PI);if(act.t>.35)act={}}
+    else if(act.k==='KeyG'){hero.arms[1].rotation.z=2.6+Math.sin(act.t*12)*.35;if(act.t>2)act={}}
+    else{hero.body.rotation.x=-Math.PI/2;hero.body.position.y=.35}
+  }
+  const d=drive?13:8,near=Math.max(0,1-Math.min(Math.hypot(P.x,P.z),Math.hypot(P.x,P.z-305))/50);
+  camera.position.set(P.x+Math.sin(P.a)*d,drive?6:4.5,P.z+Math.cos(P.a)*d);
+  camera.lookAt(P.x,1.5+near*13,P.z);camera.fov=camera.aspect<1?78:65;camera.updateProjectionMatrix();
+  if(net){
+    if((tick+=dt)>.06){tick=0;send({t:'p',w:1,id:myId,x:P.x,y:P.y,z:P.z,a:P.a,c:!!drive})}
+    for(const id in peers)if(performance.now()-peers[id].at>4000){W.remove(peers[id].g);delete peers[id]}
+  }
 }
-
-// hooks into the existing game
-const oldHome=home;home=function(){World.exit();oldHome()};
-const oldStart=start;start=function(){active?respawn('Back to start'):oldStart()};
-menuB.onclick=()=>home();
-})();
-
-// ===== CARNEO logo, avatar, intro and landscape =====
-(()=>{
-const touch=matchMedia('(pointer:coarse)').matches;
-const landscape=()=>{
-  if(!touch)return;
-  const el=document.documentElement,fs=el.requestFullscreen||el.webkitRequestFullscreen;
-  const lock=()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
-  try{const p=fs&&fs.call(el);p&&p.then?p.then(lock,lock):lock()}catch(e){lock()}
+const raceFrame=frame;
+frame=function(now){
+  if(state!=='world')return raceFrame(now);
+  requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.04);last=now;step(dt);renderer.render(W,camera);
 };
-const intro=document.createElement('div');intro.id='intro';
-intro.innerHTML=`<div class="brand">${LOGO}<h1>${letters()}</h1></div>
-<div class="hello">${AVATAR}<p>Hi, I'm <b>Neo</b>, your co-driver.<br>Race the neon stages or roam the open world.</p></div>
-<button id="enter">Tap to start</button>`;
-document.body.appendChild(intro);
-$('enter').onclick=()=>{landscape();initAudio();[330,440,660].forEach((f,i)=>setTimeout(()=>beep(f,.3,.15,'triangle'),i*110));
-  intro.classList.add('out');setTimeout(()=>intro.remove(),600)};
-const rot=document.createElement('div');rot.id='rotate';
-rot.innerHTML='<div class="phone"></div><h2>Turn your phone sideways</h2><p>CARNEO plays in landscape. Switch on auto-rotate if the screen does not turn.</p>';
-document.body.appendChild(rot);
-// Drift button, only shown in the open world
-const d=document.createElement('button');d.id='driftBtn';d.textContent='Drift';
-$('stack1').prepend(d);
-const set=on=>{keys.DriftBtn=on;d.classList.toggle('on',on)};
-d.addEventListener('pointerdown',e=>{e.preventDefault();d.setPointerCapture(e.pointerId);set(true)});
-['pointerup','pointercancel','lostpointercapture'].forEach(n=>d.addEventListener(n,()=>set(false)));
-addEventListener('keydown',e=>{if(e.code==='Space'&&World.active)e.preventDefault()});
+// friends in the open world
+const baseApply=apply;
+apply=function(m){
+  if(m.t==='world')return enterWorld();
+  if(!m.w)return baseApply(m);
+  if(state!=='world')return;
+  let p=peers[m.id];
+  if(!p){const g=new T.Group(),man=human(skin,hairM,M(colors[m.id%6]),M(0x2b3a55),M(0xa8645c),hairM),car=makeCar(colors[(m.id+1)%6]);g.add(man,car);W.add(g);p=peers[m.id]={g,man,car}}
+  p.at=performance.now();p.g.position.set(m.x,m.y,m.z);p.man.visible=!m.c;p.car.visible=m.c;p.man.rotation.y=m.a+Math.PI;p.car.rotation.y=m.a;
+};
+const basePanel=panel;
+panel=function(h,a){document.body.classList.remove('world');$('screen').className='';basePanel(h,a)};
+home=function(){
+  leave();mode='stage';reset();state='menu';$('big').textContent='';
+  panel('',[['Open world',enterWorld],['Stages',()=>maps('stage')],['Multiplayer',multi],['Collection',shop]]);
+  $('screen').className='home';$('screen').lastChild.className='row menu';
+};
+lobby=function(code){
+  panel(`<h2>Code: ${code}</h2><p>${conns.length+1} of 6 players</p>`,[['Play open world',()=>{if(!conns.length)return alert('Wait for a friend to join');send({t:'world'});enterWorld()}],['Start race',()=>{if(!conns.length)return alert('Wait for a friend to join');start()}],['Change race map',()=>{map=(map+1)%4;lobby(code)}],['Leave',home]]);
+};
+const baseStart=start;
+start=function(){state==='world'?place0():baseStart()};
+menuB.onclick=()=>home();
 home();
-})();
 </script>
 </body>
 </html>
