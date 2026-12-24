@@ -67,7 +67,7 @@ input{font:22px inherit;padding:8px;text-align:center;user-select:text;-webkit-u
 <div class="hud" id="fx"></div>
 <div class="hud" id="big"></div>
 <div class="pad" id="left"><button data-k="KeyA" aria-label="Steer left">◀</button><button data-k="KeyD" aria-label="Steer right">▶</button></div>
-<div class="pad" id="right"><button data-k="KeyS">Brake</button><div style="display:flex;flex-direction:column;gap:10px"><button data-k="ShiftLeft">Nitro</button><button data-k="KeyW">Forward</button></div></div>
+<div class="pad" id="right"><button data-k="KeyS">Brake</button><div style="display:flex;flex-direction:column;gap:10px"><button data-k="Space">Drift</button><button data-k="ShiftLeft">Nitro</button><button data-k="KeyW">Forward</button></div></div>
 <div class="pad" id="util"><button id="re" aria-label="Restart">↻</button><button id="mu" aria-label="Mute">♪</button></div>
 <style>
 #load{position:fixed;inset:0;z-index:20;background:#070518;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
@@ -100,7 +100,7 @@ input{font:22px inherit;padding:8px;text-align:center;user-select:text;-webkit-u
 <div id="wc"></div>
 <div id="screen">
 <h1 id="title">NEON RUSH</h1>
-<p id="msg">3 km. Five rivals. Finish first.<br><br>W accelerate, S brake, A/D steer, Shift nitro, R restart, M mute<br>On a phone, use the on-screen buttons</p>
+<p id="msg">3 km. Five rivals. Finish first.<br><br>W accelerate, S brake, A/D steer, Space drift, Shift nitro, R restart, M mute<br>On a phone, use the on-screen buttons</p>
 <button id="go">Start race</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -340,7 +340,8 @@ function reset(){
 }
 function start(){initAudio();reset();state='count';$('screen').style.display='none';$('go').blur()}
 $('go').onclick=start;
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(e.code==='KeyM'&&!e.repeat)muted=!muted;if(e.code==='KeyR'&&!e.repeat)start();if(e.code.startsWith('Arrow'))e.preventDefault()});
+addEventListener('click',()=>{const d=document.documentElement;if(matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{})},true);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(e.code==='KeyM'&&!e.repeat)muted=!muted;if(e.code==='KeyR'&&!e.repeat)start();if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault()});
 addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 
@@ -384,8 +385,11 @@ function update(dt){
   me.v=Math.max(0,me.v+a*dt);
   const turn=racing?((keys.KeyD||keys.ArrowRight)?1:0)-((keys.KeyA||keys.ArrowLeft)?1:0):0;
   me.steer+=(turn-me.steer)*Math.min(1,dt*10*grip);
+  const drift=racing&&keys.Space&&turn&&me.v>25;
+  me.slide=(me.slide||0)+((drift?turn:0)-(me.slide||0))*Math.min(1,dt*7);
+  if(drift){me.v*=1-.08*dt;nitro=clamp(nitro+18*dt,0,100)}
   const curve=slope(me.s+2)-slope(me.s-2);
-  me.d+=(me.steer*13*Math.min(1,me.v/25)-curve/4*me.v*me.v*.3)*dt;
+  me.d+=(me.steer*(drift?19:13)*Math.min(1,me.v/25)-curve/4*me.v*me.v*.3)*dt;
   if(Math.abs(me.d)>6.8){me.d=Math.sign(me.d)*6.8;me.v*=1-.7*dt}
 
   for(const c of net||mode==='open'?[]:cars.slice(1)){
@@ -439,7 +443,7 @@ function frame(now){
   update(dt);
   for(const c of cars){
     c.mesh.position.set(cx(c.s)+c.d,0,-c.s);
-    c.mesh.rotation.y=yaw(c.s)-(c===me?me.steer*.12:(c.lane-c.d)*.03);
+    c.mesh.rotation.y=yaw(c.s)-(c===me?me.steer*.12+(me.slide||0)*.4:(c.lane-c.d)*.03);
     c.mesh.wheels.forEach(w=>w.rotation.x-=c.v*dt/.46);
     c.dot.style.left=clamp(c.s/FINISH,0,1)*100+'%';
   }
@@ -762,13 +766,14 @@ const stick={x:0,y:0},view={off:0,yaw:0,pitch:.3};
 let custom={},editing=false;try{custom=JSON.parse(localStorage.getItem('neonrush-hud'))||{}}catch(e){}
 const ctr={},defs={joy:['<b></b>',95,-110,140],jump:['⬆<br>Jump',-62,-80,86,'Space'],punch:['Punch',-150,-60,62,'KeyF'],wave:['Wave',-140,-138,58,'KeyG'],lie:['Lie',-62,-172,58,'KeyC'],car:['Get in',-62,-295,60,'KeyE'],
   steerL:['◀',55,-80,76,'KeyA'],steerR:['▶',142,-80,76,'KeyD'],fwd:['▲<br>Forward',-62,-122,86,'KeyW'],rev:['▼<br>Back',-158,-72,72,'KeyS'],nitro:['Nitro',-62,-217,64,'ShiftLeft'],
+  drift:['Drift',-158,-156,64,'Space'],
   edit:['Edit controls',62,84,96],rst:['Reset',150,84,62]};
 function layout(){
   for(const id in ctr){
     const [,x,y,w]=defs[id],b=ctr[id],c=custom[id];
     b.style.width=w+'px';b.style.height=(id==='edit'||id==='rst'?36:w)+'px';
     b.style.left=(c?c[0]*innerWidth:x<0?innerWidth+x:x)+'px';b.style.top=(c?c[1]*innerHeight:y<0?innerHeight+y:y)+'px';
-    const inCar=!!drive,show=id==='edit'||id==='car'||(id==='rst'?editing:['steerL','steerR','fwd','rev','nitro'].includes(id)?inCar:!inCar);
+    const inCar=!!drive,show=id==='edit'||id==='car'||(id==='rst'?editing:['steerL','steerR','fwd','rev','nitro','drift'].includes(id)?inCar:!inCar);
     b.style.display=show?'':'none';
   }
   ctr.car.textContent=drive?'Get out':'Get in';
@@ -818,7 +823,7 @@ function step(dt){
   let v;
   if(drive){
     drive.v+=(f*(run?55:34)-drive.v)*Math.min(1,dt*(f?1.2:2));v=drive.v;
-    P.a+=t*dt*1.8*clamp(v/12,-1,1);
+    P.a+=t*dt*(keys.Space?3.2:1.8)*clamp(v/12,-1,1);
   }else{
     const mx=stick.x-t,my=stick.y+f,m=Math.min(1,Math.hypot(mx,my));
     v=act.k==='KeyC'||m<.12?0:m*(run?15:10);
@@ -827,7 +832,7 @@ function step(dt){
   const x=P.x-Math.sin(P.a)*v*dt,z=P.z-Math.cos(P.a)*v*dt;
   if(!blocked(x,z)){P.x=x;P.z=z}else if(drive)drive.v=0;
   for(const r of rides){
-    if(r===drive){r.g.position.set(P.x,0,P.z);r.g.rotation.y=P.a}
+    if(r===drive){r.g.position.set(P.x,0,P.z);r.g.rotation.y=P.a+(keys.Space&&Math.abs(drive.v)>12?t*.45:0)}
     else if(r.p){
       const [tx,tz]=r.p[r.i],dx=tx-r.g.position.x,dz=tz-r.g.position.z,d=Math.hypot(dx,dz);
       if(!drive&&Math.hypot(r.g.position.x-P.x,r.g.position.z-P.z)<6)continue;
